@@ -1,92 +1,92 @@
-# MediCheck India — Pharmaceutical Intelligence & Medicine Safety Platform
+# MediCheck India: A Pharmaceutical Intelligence and Medicine Safety Platform
 
-**MediCheck India** is a modern, evidence-based pharmaceutical technology application built to cross-reference commercial Indian medicines against official **Central Drugs Standard Control Organisation (CDSCO)** Gazette notifications and **Section 26A** prohibited Fixed-Dose Combinations (FDCs).
-
----
-
-## 1. System Architecture
-
-- **Frontend**: React 18, TypeScript, Vite, Vanilla CSS design system.
-  - **Light Theme Only**: Warm white (`#F8FAF9`), pure white surfaces (`#FFFFFF`), medical teal (`#168C78`), pale mint (`#E5F5EF`), and deep navy text (`#17352F`).
-  - **Realistic 4D & 3D Interactive Graphics**: HTML5 Canvas multi-axis rotational physics, 3D dual-color capsules with specular highlights and ambient occlusion shadows, rotating molecular chemical lattices, and mouse parallax tilt.
-  - **PWA Support**: Installable web application with manifest and service worker.
-- **Backend**: Python 3, FastAPI, Uvicorn, SQLite with **FTS5 full-text indexing**.
-- **Regulatory Matching Engine**: Evaluates individual active ingredients, calculates exact FDC matches against CDSCO August 2024 Gazette orders (S.O. 3285(E) through 3471(E)), and extracts Section 26A notifications.
-- **Optical Recognition (OCR & Barcode)**: Tesseract OCR multi-filter image preprocessing, OpenCV QR code, and 1D barcode detection.
-- **Reporting**: ReportLab PDF generator for clinical verification reports.
-- **Pharmacy Locator**: OpenStreetMap Overpass spatial API for authentic Indian pharmacy listings without fake or synthetic data.
+**MediCheck India** is an up-to-date, evidence-driven pharmaceutical technology application that checks commercially sold Indian medicines against the official Gazette notifications of the **Central Drugs Standard Control Organisation (CDSCO)** and the Fixed-Dose Combinations (FDCs) prohibited under **Section 26A**.
 
 ---
 
-## 2. Dataset Integration
+## 1. How the System Is Built
 
-The platform indexes the five original datasets into `backend/medicheck.db` without altering the source files:
-
-1. `India_Medicine_Master_253973_FULL.csv` — **253,968 commercial pharmaceuticals** indexed with millisecond FTS5 search.
-2. `India_Prohibited_FDC_Combinations_CDSCO.csv` — **187 official prohibited FDCs** gazetted under Section 26A.
-3. `India_Banned_Drugs_Final.csv` — **681 banned drug components and combinations**.
-4. `Ban.ipynb` — Preprocessing and inspection workflows.
-5. `medicine_safety_data.pkl` — Reference dataset bundle.
+- **Frontend**: Developed with React 18, TypeScript, Vite, and a design system written in Vanilla CSS.
+  - **Light Theme Only**: Uses warm white (`#F8FAF9`), pure white for surfaces (`#FFFFFF`), medical teal (`#168C78`), pale mint (`#E5F5EF`), and deep navy for text (`#17352F`).
+  - **Lifelike 4D and 3D Interactive Visuals**: Multi-axis rotation physics on HTML5 Canvas, 3D two-tone capsules with specular highlights and ambient occlusion shading, spinning molecular lattices, and a tilt effect that follows the mouse with parallax.
+  - **PWA Support**: The web app can be installed, backed by a manifest and a service worker.
+- **Backend**: Runs on Python 3, FastAPI, Uvicorn, and SQLite with **FTS5 full-text indexing**.
+- **Regulatory Matching Engine**: Assesses each active ingredient separately, computes exact FDC matches against the CDSCO Gazette orders of August 2024 (S.O. 3285(E) to 3471(E)), and pulls out the relevant Section 26A notifications.
+- **Optical Recognition (OCR and Barcode)**: Images are preprocessed through multiple filters for Tesseract OCR, while OpenCV handles detection of QR codes and 1D barcodes.
+- **Reporting**: Clinical verification reports are produced as PDFs using ReportLab.
+- **Pharmacy Locator**: Relies on the OpenStreetMap Overpass spatial API to list genuine Indian pharmacies, with no fabricated or synthetic data.
 
 ---
 
-## 3. Application Flow
+## 2. How the Datasets Are Integrated
+
+The five original datasets are indexed by the platform into `backend/medicheck.db`, leaving the source files unchanged:
+
+1. `India_Medicine_Master_253973_FULL.csv`: **253,968 commercial pharmaceuticals**, indexed for FTS5 search within milliseconds.
+2. `India_Prohibited_FDC_Combinations_CDSCO.csv`: **187 officially prohibited FDCs** notified in the Gazette under Section 26A.
+3. `India_Banned_Drugs_Final.csv`: **681 banned drug ingredients and combinations**.
+4. `Ban.ipynb`: Workflows for preprocessing and inspecting the data.
+5. `medicine_safety_data.pkl`: A bundled reference dataset.
+
+---
+
+## 3. User Journey Through the Application
 
 1. **Landing Page**:
-   - Realistic 4D floating dual-tone capsules, rotating molecular benzene bonds, and micro-particles.
-   - **Only one visible interactive control**: The **Get Started** button.
-   - No navbars, sidebar, or dashboard before authentication.
+   - Shows lifelike 4D two-tone capsules in mid-air, rotating benzene bonds, and tiny floating particles.
+   - The **Get Started** button is the **only interactive control visible**.
+   - Navigation bars, sidebars, and the dashboard stay hidden until the user is authenticated.
 2. **Authentication Page**:
-   - Clean centered authentication card with Email, Password, Password Visibility toggle, Sign In, and Create Account options.
-   - Return to landing page button.
-3. **Dashboard with Left Vertical Sidebar**:
-   - Persistent vertical sidebar with brand, Main routes, My Medicines, and an **interactive profile widget in the bottom-left corner** housing the user's name, avatar, **Settings**, **Help & About**, and **Logout**.
-   - Personalized welcome, prominent Scan Medicine hero card, live catalog search, recent scan history, and saved medicines.
+   - A neat, centred card containing Email, Password, a toggle to show or hide the password, and the Sign In and Create Account options.
+   - Includes a button to go back to the landing page.
+3. **Dashboard with a Vertical Sidebar on the Left**:
+   - A sidebar that stays in place, holding the brand, the main routes, My Medicines, and an **interactive profile widget at the bottom left** with the user’s name, avatar, **Settings**, **Help & About**, and **Logout**.
+   - A personalised greeting, a large Scan Medicine hero card, live search of the catalogue, recent scan history, and saved medicines.
 4. **Scan Medicine**:
-   - Image upload, live camera capture, barcode/QR scan, and manual entry.
-   - Structured confirmation screen to review and edit extracted ingredients before verification.
+   - Users can upload an image, capture one live with the camera, scan a barcode or QR code, or type the details in manually.
+   - A structured confirmation screen lets them check and correct the extracted ingredients before verification begins.
 5. **Detailed Result Page**:
-   - Prominent verdict banner:
-     - 🔴 **Prohibited FDC Match** (Section 26A prohibition)
+   - A clearly visible verdict banner showing one of the following:
+     - 🔴 **Prohibited FDC Match** (prohibited under Section 26A)
      - 🔴 **Banned in Matching Records**
      - 🟡 **Restricted** / **Unable to Determine**
-     - 🟢 **No Ban Found in Our Data** *(Explicitly states that absence of a ban is not a guarantee of safety)*
-   - Ingredient-by-ingredient analysis table with strengths and individual findings.
-   - Fixed-Dose Combination analysis against CDSCO records.
-   - Official Gazette evidence (S.O. number, date, authority, reason, source URL).
-   - 8 functional actions: Ask AI, Read Aloud, Save Medicine, Download PDF Report, Share Result, View Official Notification, Scan Another, Search Manually.
+     - 🟢 **No Ban Found in Our Data** *(clearly notes that not finding a ban does not guarantee the medicine is safe)*
+   - A table breaking down each ingredient with its strength and individual finding.
+   - An analysis of the Fixed-Dose Combination against CDSCO records.
+   - Official Gazette evidence, including the S.O. number, date, authority, reason, and source URL.
+   - Eight working actions: Ask AI, Read Aloud, Save Medicine, Download PDF Report, Share Result, View Official Notification, Scan Another, and Search Manually.
 
 ---
 
-## 4. Quick Start & Launch Instructions
+## 4. Getting Started
 
-### Prerequisites
+### Requirements
 - Python 3.10+
 - Node.js v18+ and npm
-- Tesseract OCR (Optional for local image OCR; default path `C:\Program Files\Tesseract-OCR\tesseract.exe`)
+- Tesseract OCR (optional, needed for local image OCR; default path `C:\Program Files\Tesseract-OCR\tesseract.exe`)
 
-### 1. Database Initialization
+### 1. Set Up the Database
 ```bash
 python backend/indexer.py
 ```
-*Creates `backend/medicheck.db` with SQLite FTS5 indexes for all 253,968 medicines and regulatory records in ~30 seconds.*
+*This builds `backend/medicheck.db`, with SQLite FTS5 indexes covering all 253,968 medicines and the regulatory records, in about 30 seconds.*
 
-### 2. Run Automated Core Tests
+### 2. Run the Automated Core Tests
 ```bash
 python backend/tests/test_core.py
 ```
 
-### 3. Start Backend Server
+### 3. Launch the Backend Server
 ```bash
 cd backend
 python -m uvicorn app.main:app --host 127.0.0.1 --port 8000
 ```
 
-### 4. Start Frontend Dev Server
+### 4. Launch the Frontend Development Server
 ```bash
 cd frontend
 npm run dev
 ```
-Open **`http://localhost:5173`** in your browser.
+Then visit **`http://localhost:5173`** in your browser.
 
-*(Alternatively, the production build in `frontend/dist` is also served directly by FastAPI at **`http://127.0.0.1:8000`**).*
+*(As an alternative, FastAPI also serves the production build in `frontend/dist` directly at **`http://127.0.0.1:8000`**.)*
